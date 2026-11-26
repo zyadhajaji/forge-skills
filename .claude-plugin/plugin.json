@@ -1,0 +1,33 @@
+{
+  "name": "forge-skills",
+  "description": "Design, motion and frontend quality skills for coding agents: art direction, a 52-technique open motion genome, and a slop gate with a zero-dependency audit script.",
+  "version": "0.1.0",
+  "author": {
+    "name": "zyadhajaji"
+  },
+  "homepage": "https://github.com/zyadhajaji/forge-skills",
+  "repository": "https://github.com/zyadhajaji/forge-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "cursor",
+    "ai-agents",
+    "web-design",
+    "motion-design",
+    "web-animation",
+    "frontend",
+    "ui-design",
+    "ux",
+    "accessibility",
+    "gsap",
+    "css-animations",
+    "design-system",
+    "ai-slop",
+    "landing-page",
+    "creative-development",
+    "linter"
+  ]
+}

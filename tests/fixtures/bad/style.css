@@ -1,0 +1,7 @@
+.card:hover { scale: 1.02; }
+button { outline: none; }
+.blink { animation: blink 0.2s infinite; }
+@keyframes slide { from { left: 0; } to { left: 100px; } }
+.hero { background: linear-gradient(135deg, #7c3aed, #ec4899); cursor: none; }
+.btn { transition: all 300ms ease; }
+.note { border-left: 4px solid red; font-size: 10px; z-index: 99999; }

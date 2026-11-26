@@ -1,0 +1,32 @@
+/* Motion tokens from the motion-genome skill. Copy into the project and tune per brand tempo. */
+:root {
+  --dur-1: 100ms;
+  --dur-2: 200ms;
+  --dur-3: 300ms;
+  --dur-4: 500ms;
+  --dur-5: 800ms;
+  --dur-6: 1200ms;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --stagger: 50ms;
+}
+
+/* Brand tempo presets: add one class to <html>. */
+.tempo-precise { --dur-2: 160ms; --dur-3: 240ms; --dur-4: 400ms; --ease-spring: var(--ease-out); }
+.tempo-calm { --dur-2: 260ms; --dur-3: 400ms; --dur-4: 650ms; --dur-5: 1000ms; --ease-spring: var(--ease-out); }
+.tempo-cinematic { --dur-4: 700ms; --dur-5: 1100ms; --dur-6: 1600ms; }
+
+/* Safety net. Prefer writing motion inside (prefers-reduced-motion: no-preference) instead. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
