@@ -12,16 +12,18 @@ Forge is a set of skills for building websites and interfaces that look authored
 | Skill | Load when |
 |---|---|
 | `art-direction` | Designing or redesigning a site, page or landing page from a brief |
+| `design-system` | No DESIGN.md or tokens yet, values have drifted, or matching a reference site's feeling |
 | `motion-genome` | Adding, choosing, reviewing or debugging any animation, transition or interaction |
 | `slop-gate` | Any UI work at all, and always before calling UI work done |
+| `ship-check` | Before saying any frontend work is done, fixed or ready |
 
 ## The flow
 
 1. **Brief.** Understand the product, audience, primary action and real facts. Ask at most one or two questions when the brief is vague. Never invent facts, reviews or statistics.
-2. **Direction.** For new pages, `art-direction` writes the direction before code.
+2. **Direction.** For new pages, `art-direction` writes the direction before code. If the project has no written system, `design-system` measures the code and writes `DESIGN.md` first.
 3. **Build.** Work inside the project's own system. Motion comes from `motion-genome`: one signature effect, one or two quiet supports.
 4. **Audit.** `slop-gate` runs its audit script. Errors block handoff.
-5. **Verify.** Render it. Check desktop and mobile widths, keyboard only, reduced motion, and no JavaScript. Then report what you checked, honestly.
+5. **Verify.** `ship-check` builds, screenshots phone, tablet and desktop widths with normal motion, reduced motion and JavaScript off, then you look at every screenshot and report what you checked, honestly.
 
 For a small edit, skip straight to the build step, but still finish with the audit and a render.
 

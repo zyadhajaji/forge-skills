@@ -1,3 +1,4 @@
+// slop-gate-ignore-file (this test lists rule names as strings)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';

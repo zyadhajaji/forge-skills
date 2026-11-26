@@ -1,9 +1,9 @@
 {
   "name": "forge-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Design, motion and frontend quality skills for coding agents: art direction, a 52-technique open motion genome, and a slop gate with a zero-dependency audit script.",
+  "description": "Design, motion and frontend quality skills for coding agents: art direction, design systems, a 52-technique open motion genome, a slop gate audit and a screenshot ship check, with zero-dependency scripts.",
   "scripts": {
     "test": "node --test",
     "audit": "node skills/slop-gate/scripts/audit.mjs"

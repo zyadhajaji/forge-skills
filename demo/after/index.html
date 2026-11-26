@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfield Clay: evening wheel classes in Northfield</title>
+<meta name="description" content="Small evening wheel-throwing classes for beginners. Six people, one teacher, your own pots to take home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: oklch(96.5% 0.012 70);
+    --color-surface: oklch(92% 0.02 65);
+    --color-text: oklch(24% 0.02 45);
+    --color-muted: oklch(45% 0.025 50);
+    --color-border: oklch(82% 0.02 60);
+    --color-accent: oklch(52% 0.13 40);
+    --color-ink: oklch(20% 0.02 45);
+    --font-display: "Fraunces", Georgia, serif;
+    --font-text: "Instrument Sans", system-ui, sans-serif;
+    --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+    --radius: 6px;
+    --dur-1: 100ms; --dur-2: 200ms; --dur-4: 500ms; --dur-5: 800ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --edge: clamp(20px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 1.0625rem/1.6 var(--font-text); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; } .skip:focus-visible { left: var(--space-4); top: var(--space-4); background: var(--color-bg); padding: var(--space-2) var(--space-4); }
+
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-5); padding: var(--space-5) var(--edge); }
+  .mark { font: 600 1.25rem/1 var(--font-display); text-decoration: none; }
+  nav ul { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; font-size: .9375rem; }
+  nav a, .link { text-decoration: none; background: linear-gradient(currentColor 0 0) no-repeat right bottom / 0% 1px; transition: background-size var(--dur-2) var(--ease-out); }
+  nav a:is(:hover, :focus-visible), .link:is(:hover, :focus-visible) { background-position: left bottom; background-size: 100% 1px; }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-7); align-items: end; padding: var(--space-8) var(--edge) var(--space-9); }
+  .kicker { color: var(--color-muted); font-size: .9375rem; margin: 0 0 var(--space-5); }
+  h1 { font: 400 clamp(2.75rem, 1.4rem + 5vw, 5.75rem)/1 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+  h1 em { font-style: italic; color: var(--color-accent); }
+  .lede { max-width: 34ch; font-size: 1.1875rem; margin: var(--space-6) 0 var(--space-6); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+  .btn { display: inline-block; padding: var(--space-4) var(--space-6); border-radius: var(--radius); background: var(--color-ink); color: var(--color-bg); text-decoration: none; font-weight: 500; transition: scale var(--dur-1) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
+  .btn:is(:hover, :focus-visible) { background: var(--color-accent); }
+  .btn:active { scale: 0.97; }
+  .facts { color: var(--color-muted); font-size: .9375rem; margin-top: var(--space-6); }
+
+  .photo { margin: 0; aspect-ratio: 4 / 5; background: var(--color-surface); border-radius: var(--radius); display: grid; place-items: end start; padding: var(--space-5); color: var(--color-muted); font-size: .875rem; border: 1px solid var(--color-border); }
+
+  section { padding: var(--space-9) var(--edge); border-top: 1px solid var(--color-border); }
+  h2 { font: 400 clamp(2rem, 1.3rem + 2.6vw, 3.5rem)/1.05 var(--font-display); letter-spacing: -0.015em; margin: 0 0 var(--space-7); max-width: 18ch; }
+  .classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7); }
+  .class h3 { font: 600 1.375rem/1.2 var(--font-display); margin: var(--space-4) 0 var(--space-2); }
+  .class p { margin: 0 0 var(--space-3); color: var(--color-muted); }
+  .price { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--color-text); }
+  .step { font-variant-numeric: tabular-nums; color: var(--color-accent); font-weight: 600; }
+
+  .studio { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; }
+  .studio p { max-width: 52ch; }
+  .visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7); }
+  .visit h3 { font: 600 1rem/1.4 var(--font-text); text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); margin: 0 0 var(--space-3); }
+  .visit p { margin: 0; }
+
+  .finale { background: var(--color-ink); color: var(--color-bg); border-top: 0; }
+  .finale h2 { max-width: 14ch; }
+  .finale .btn { background: var(--color-bg); color: var(--color-ink); }
+  .finale .btn:is(:hover, :focus-visible) { background: var(--color-surface); }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-6) var(--edge); font-size: .875rem; color: var(--color-muted); }
+
+  @media (max-width: 820px) {
+    .hero, .studio, .classes, .visit { grid-template-columns: 1fr; }
+    .hero { padding-top: var(--space-6); gap: var(--space-6); }
+    nav ul { gap: var(--space-4); }
+    nav li:not(:last-child) { display: none; }
+    .photo { aspect-ratio: 4 / 3; }
+  }
+
+  /* Signature: the headline rises word by word. Supports: sections fade up once. Nothing else moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .08em; }
+    .w > span { display: inline-block; translate: 0 105%; animation: rise var(--dur-5) var(--ease-out) forwards; animation-delay: calc(var(--i) * 60ms + 150ms); }
+    @keyframes rise { to { translate: 0 0; } }
+    @supports (animation-timeline: view()) {
+      .reveal { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+      @keyframes up { from { opacity: 0; translate: 0 24px; } }
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#">Northfield Clay</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#studio">The studio</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#book">Book</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div>
+      <p class="kicker">Evening wheel classes, 14 Mill Lane, Northfield</p>
+      <h1 id="headline">Make the cup you will <em>drink from</em> every morning.</h1>
+      <p class="lede">Six people, one wheel each, one patient teacher. In four Tuesday evenings you throw, trim and glaze your own pots, then take them home.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book a taster evening, £45</a>
+        <a class="link" href="#classes">See all classes</a>
+      </div>
+      <p class="facts">Tuesday to Thursday, 6:30 to 9pm. Clay, tools, glazing and firing included.</p>
+    </div>
+    <figure class="photo">[Photograph: hands centring clay on the wheel, warm evening light]</figure>
+  </div>
+
+  <section id="classes" aria-labelledby="classes-title">
+    <h2 id="classes-title" class="reveal">Start with one evening. Stay for the season.</h2>
+    <div class="classes">
+      <article class="class reveal">
+        <span class="step">01</span>
+        <h3>Taster evening</h3>
+        <p>Two and a half hours on the wheel. Make two pieces; we fire and glaze them for you.</p>
+        <p class="price">£45</p>
+      </article>
+      <article class="class reveal">
+        <span class="step">02</span>
+        <h3>Four week course</h3>
+        <p>Centring, throwing, trimming and glazing. You leave with four to six finished pots.</p>
+        <p class="price">£190</p>
+      </article>
+      <article class="class reveal">
+        <span class="step">03</span>
+        <h3>Open studio</h3>
+        <p>For course graduates. A wheel, a shelf and kiln space on Saturday mornings.</p>
+        <p class="price">£60 a month</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-title">
+    <div class="studio">
+      <figure class="photo reveal">[Photograph: the teacher at the wheel in the studio]</figure>
+      <div class="reveal">
+        <h2 id="studio-title">A small room with six wheels and a very old kiln.</h2>
+        <p>[Placeholder: two or three sentences from the owner about how the studio started and how they teach. To be written with the client.]</p>
+        <p><a class="link" href="#visit">Find the studio</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <h2 id="visit-title" class="reveal">Visit</h2>
+    <div class="visit">
+      <div class="reveal"><h3>Where</h3><p>14 Mill Lane, Northfield<br>Two minutes from the bus station. Step-free entrance.</p></div>
+      <div class="reveal"><h3>When</h3><p>Classes Tuesday to Thursday, 6:30 to 9pm<br>Open studio Saturday, 10am to 1pm</p></div>
+      <div class="reveal"><h3>Bring</h3><p>Clothes you do not mind getting muddy. Short nails help. Everything else is here.</p></div>
+    </div>
+  </section>
+
+  <section id="book" class="finale" aria-labelledby="book-title">
+    <h2 id="book-title">Your first evening is on us to plan. Just pick a night.</h2>
+    <a class="btn" href="mailto:[client email]">Book a taster evening, £45</a>
+  </section>
+</main>
+
+<footer>
+  <span>Northfield Clay, 14 Mill Lane</span>
+  <span>Demo page for Forge Skills. The studio is fictional.</span>
+</footer>
+
+<script>
+  // Split the headline into words for the signature reveal, keeping the full sentence as the accessible name.
+  const h = document.getElementById('headline');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    h.setAttribute('aria-label', h.textContent);
+    let i = 0;
+    const wrap = (node) => {
+      for (const child of [...node.childNodes]) {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part.trim()) { frag.append(part); return; }
+            const outer = document.createElement('span'); outer.className = 'w'; outer.setAttribute('aria-hidden', 'true');
+            const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+            outer.append(inner); frag.append(outer);
+          });
+          child.replaceWith(frag);
+        } else wrap(child);
+      }
+    };
+    wrap(h);
+  }
+</script>
+</body>
+</html>
