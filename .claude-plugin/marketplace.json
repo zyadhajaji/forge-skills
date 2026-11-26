@@ -1,8 +1,10 @@
 {
   "name": "forge-skills",
-  "description": "Design, motion and frontend quality skills for coding agents: art direction, design systems, a 52-technique open motion genome, a slop gate audit and a screenshot ship check, with zero-dependency scripts.",
   "owner": {
     "name": "zyadhajaji"
+  },
+  "metadata": {
+    "description": "Design, motion and frontend quality skills for coding agents: art direction, design systems, a 52-technique open motion genome, a slop gate audit and a screenshot ship check, with zero-dependency scripts."
   },
   "plugins": [
     {
